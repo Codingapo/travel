@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TravelIntel AI Business Assistant</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <header>
+        <h1>TravelIntel AI Business Assistant</h1>
+        <p>Advanced Analytics for Travel Agencies</p>
+    </header>
+
+    <div class="container">
+        <div class="stats-container">
+            <div class="stat-box">
+                <h3>Total Revenue</h3>
+                <p id="total-revenue">$0</p>
+            </div>
+            <div class="stat-box">
+                <h3>Total Customers</h3>
+                <p id="total-customers">0</p>
+            </div>
+            <div class="stat-box">
+                <h3>Active Bookings</h3>
+                <p id="active-bookings">0</p>
+            </div>
+        </div>
+
+        <div class="dashboard-grid">
+            <div class="card">
+                <h2>Revenue Trends</h2>
+                <canvas id="revenueChart"></canvas>
+            </div>
+            <div class="card">
+                <h2>Demand Forecast (Next 30 Days)</h2>
+                <canvas id="forecastChart"></canvas>
+            </div>
+            <div class="card">
+                <h2>Customer Segmentation</h2>
+                <canvas id="segmentChart"></canvas>
+            </div>
+            <div class="card">
+                <h2>Risk Alerts & Anomalies</h2>
+                <div id="anomaly-list">
+                    <p>Analyzing data for risks...</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>Recent Dalani Bookings (Real-time)</h2>
+            <table style="width: 100%; border-collapse: collapse;">
+                <thead>
+                    <tr style="background-color: #ecf0f1; text-align: left;">
+                        <th style="padding: 10px;">Booking ID</th>
+                        <th style="padding: 10px;">Customer</th>
+                        <th style="padding: 10px;">Destination</th>
+                        <th style="padding: 10px;">Amount</th>
+                        <th style="padding: 10px;">Status</th>
+                    </tr>
+                </thead>
+                <tbody id="booking-table-body">
+                    <!-- Data will be loaded here -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+</body>
+</html>
